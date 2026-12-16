@@ -1,0 +1,57 @@
+/* 開源版新增的樣式：頂列連結、斷鏈、筆記路徑、健檢頁 */
+.topbar .brand, .topbar .nav-link { flex: none; white-space: nowrap; }
+.nav-link { color: var(--muted); font-size: 14px; }
+.nav-link:hover { color: var(--text); text-decoration: none; }
+@media (min-width: 641px) { .topbar .search { min-width: 160px; } }
+@media (max-width: 640px) {
+  .topbar { gap: 10px; flex-wrap: wrap; }
+  .topbar .search { order: 1; flex: 1 1 100%; }
+}
+
+/* 內文的斷鏈：紅色虛線，滑過顯示找不到的目標 */
+.wikilink.broken { color: var(--alert); border-bottom: 1px dashed currentColor; cursor: help; }
+.wikilink.file { color: var(--muted); }
+.markdown img.embed { display: block; margin: 1em auto; border: 1px solid var(--line); background: var(--panel-2); }
+
+.note-path { margin: 0 0 6px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.note-warn {
+  margin: 12px 0; padding: 10px 14px; border-radius: 10px; font-size: 14px; line-height: 1.6;
+  color: var(--alert); background: rgba(240, 168, 160, .08); border: 1px solid rgba(240, 168, 160, .3);
+}
+.ghost-list small { color: var(--muted); margin-left: 6px; }
+
+/* 健檢頁 */
+.health-page { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+.health-page h1 { margin: 16px 0 4px; color: var(--heading); }
+.health-card {
+  margin-top: 20px; padding: 16px 18px; border-radius: 14px;
+  background: var(--panel); border: 1px solid var(--line);
+}
+.health-card h2 { margin: 0 0 8px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+.health-card h2 b { font-size: 14px; padding: 1px 10px; border-radius: 999px; background: var(--panel-2); }
+.health-card h2 b.warn { color: var(--alert); }
+.health-card h2 b.ok { color: var(--m-projects); }
+.health-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.health-table th, .health-table td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.health-table th { color: var(--muted); font-weight: 500; border-top: 0; }
+.health-table td.num { white-space: nowrap; color: var(--muted); }
+.health-table code { font-size: 13px; }
+.health-list { margin: 8px 0 0; padding-left: 20px; }
+.health-list li { margin: 6px 0; }
+.health-list small { color: var(--muted); margin-left: 6px; overflow-wrap: anywhere; }
+.dock-stats dd a { color: inherit; }
+.dock-stats dd a:hover { text-decoration: underline; }
+
+[data-theme="light"] .health-card { background: var(--paper); border-color: transparent; box-shadow: var(--neu-up-sm); }
+[data-theme="light"] .note-warn { color: #c4373d; background: rgba(217, 54, 62, .06); border-color: rgba(217, 54, 62, .25); }
+[data-theme="light"] .wikilink.broken { color: #c4373d; }
+
+@media (max-width: 640px) {
+  .health-table thead { display: none; }
+  .health-table tr { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--line); padding: 6px 0; }
+  .health-table td { border-top: 0; padding: 2px 4px; }
+  .health-table td:last-child { grid-column: 1 / -1; }
+}
+
+/* iPhone 對小於 16px 的輸入框會在點進去時放大整頁 */
+@media (max-width: 760px) { .search input { font-size: 16px; } }
