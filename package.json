@@ -2,6 +2,14 @@
   "name": "vaultorb",
   "version": "0.1.0",
   "description": "Obsidian 筆記庫的連結健檢、安全改名與光球可視化（CLI＋本機網頁）",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeff841117/vaultorb.git"
+  },
+  "homepage": "https://github.com/jeff841117/vaultorb#readme",
+  "bugs": {
+    "url": "https://github.com/jeff841117/vaultorb/issues"
+  },
   "type": "module",
   "bin": {
     "vaultorb": "bin/vaultorb.js"

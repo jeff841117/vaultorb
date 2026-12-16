@@ -2,6 +2,8 @@
 
 A link checker for Obsidian vaults, with a local web viewer featuring an animated orb visualization. [中文](README.md)
 
+![VaultOrb home: the central orb with four module nodes, and a stats bar showing notes, links, broken links, orphans and a search box](docs/screenshot.png)
+
 - **Check**: finds broken `[[wikilinks]]` (file:line) and orphan notes; exits with code 1 when links are broken, so it drops straight into CI or a pre-commit hook.
 - **Safe rename**: after renaming a note, update every link to it. Dry-run diff by default; nothing is written until you add `--write`. Writes are all-or-nothing.
 - **Code-aware**: `[[...]]` inside fenced blocks (``` and `~~~`), indented code blocks and inline code (including double backticks) is never treated as a link and never rewritten.
@@ -12,7 +14,7 @@ Requires Node.js 20+. Zero runtime dependencies (the web UI ships as prebuilt st
 ## Install
 
 ```bash
-git clone <this repo> && cd vaultorb
+git clone https://github.com/jeff841117/vaultorb.git && cd vaultorb
 npm install && npm run build   # build the web UI
 npm link                       # optional: makes `vaultorb` available; otherwise use node bin/vaultorb.js
 ```

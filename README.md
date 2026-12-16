@@ -2,6 +2,8 @@
 
 Obsidian 筆記庫的連結健檢工具，附光球可視化的本機網頁。[English](README.en.md)
 
+![VaultOrb 首頁：中央光球與四個模組節點，下方是筆記數、連結數、斷鏈、孤島與搜尋框](docs/screenshot.png)
+
 - **健檢**：找斷掉的 `[[連結]]`（檔案:行號）與孤島筆記；有斷鏈時結束碼為 1，可以直接放進 CI 或 pre-commit。
 - **安全改名**：改了筆記名稱後批次更新所有連結；預設只預覽 diff，確定後才寫入。
 - **程式碼不會被誤判**：``` 與 `~~~` 區塊、縮排程式碼、`行內程式碼`（含雙反引號）裡的 `[[...]]` 不算連結，也絕對不會被改到。
@@ -12,7 +14,7 @@ Obsidian 筆記庫的連結健檢工具，附光球可視化的本機網頁。[E
 ## 安裝
 
 ```bash
-git clone <這個 repo> && cd vaultorb
+git clone https://github.com/jeff841117/vaultorb.git && cd vaultorb
 npm install && npm run build   # 建置網頁
 npm link                       # 之後可以直接打 vaultorb；不想裝就用 node bin/vaultorb.js
 ```
