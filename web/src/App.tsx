@@ -35,7 +35,7 @@ export function App() {
   return (
     <div className={`shell${inScene ? ' scene-mode' : ''}`}>
       <header className="topbar" ref={topbar}>
-        <Link href="/" className="brand">LINK<b>LINT</b></Link>
+        <Link href="/" className="brand">VAULT<b>ORB</b></Link>
         <Link href="/list" className="nav-link">清單</Link>
         <Link href="/health" className="nav-link">健檢</Link>
         {inScene ? <span className="topbar-spacer" /> : <SearchBox />}
@@ -59,7 +59,7 @@ function Page({seg}: {seg: string[]}) {
 function SceneRoute({moduleId, noteId}: {moduleId: string | null; noteId: string | null}) {
   const state = useLoad(s => Promise.all([api.meta(s), api.notes(s)]), []);
   if (state.status === 'loading') return <div className="stage" />;
-  if (state.status === 'error') return <main><Empty text="無法載入筆記庫：請確認 linklint serve 還在執行。" /></main>;
+  if (state.status === 'error') return <main><Empty text="無法載入筆記庫：請確認 vaultorb serve 還在執行。" /></main>;
   const [meta, notes] = state.data;
   if (!meta.notes) return <main><Empty text="這個資料夾裡沒有 .md 筆記。請用 --vault 指定 Obsidian 筆記庫的資料夾。" /></main>;
   return <Scene meta={meta} notes={notes} moduleId={moduleId} noteId={noteId} />;

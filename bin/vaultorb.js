@@ -4,20 +4,20 @@ import { loadVault } from '../src/vault.js';
 import { planRename, formatDiff, applyPlan } from '../src/rename.js';
 import { createServer } from '../src/server.js';
 
-const HELP = `linklint — Obsidian 筆記連結工具
+const HELP = `vaultorb — Obsidian 筆記連結工具
 
 用法：
-  linklint check  [--vault <資料夾>] [--json]
+  vaultorb check  [--vault <資料夾>] [--json]
       找斷掉的連結與孤島筆記（沒連出去、也沒人連進來）。有斷掉的連結時結束碼為 1。
 
-  linklint tags   [--vault <資料夾>] [--json]
+  vaultorb tags   [--vault <資料夾>] [--json]
       列出每篇筆記 frontmatter 裡的 tags，以及每個 tag 有哪些筆記。
 
-  linklint rename <舊名稱> <新名稱> [--vault <資料夾>] [--write]
+  vaultorb rename <舊名稱> <新名稱> [--vault <資料夾>] [--write]
       把連到舊名稱的連結全部改成新名稱。預設只預覽 diff，不寫入；
       確定之後加上 --write 才真的寫入。名稱可寫檔名或資料夾內路徑（例：專案/會議紀錄）。
 
-  linklint serve  [--vault <資料夾>] [--port 4567]
+  vaultorb serve  [--vault <資料夾>] [--port 4567]
       開本機網頁：光球可視化、閱讀、搜尋、健檢（只讀，只聽 127.0.0.1）。
 
 --vault 沒給時用目前的資料夾。程式碼區塊與行內程式碼裡的 [[...]] 不算連結，也不會被改到。`;
@@ -87,7 +87,7 @@ function cmdTags(vault, opts) {
 
 function cmdRename(vault, opts) {
   const [oldName, newName] = opts._;
-  if (!oldName || !newName) throw new Error('用法：linklint rename <舊名稱> <新名稱> [--write]');
+  if (!oldName || !newName) throw new Error('用法：vaultorb rename <舊名稱> <新名稱> [--write]');
   if (opts.write && opts.dryRun) throw new Error('--write 與 --dry-run 不能同時使用');
   const plan = planRename(vault, oldName, newName);
   for (const w of plan.warnings) console.log(yellow(`注意：${w}`));

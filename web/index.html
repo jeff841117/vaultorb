@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-    <title>LinkLint</title>
+    <title>VaultOrb</title>
     <script>
       // 在畫面出現前套用主題（與 src/ui/theme.ts 相同規則）
       (function () {
         var t;
-        try { t = localStorage.getItem('linklint:theme'); } catch (e) {}
+        try { t = localStorage.getItem('vaultorb:theme'); } catch (e) {}
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         document.documentElement.dataset.theme = t;
       })();

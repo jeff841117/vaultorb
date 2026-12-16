@@ -1,6 +1,6 @@
-# 開源版交接包（LinkLint × VizMind）
+# 開源版交接包（VaultOrb：LinkLint × VizMind）
 
-日期：2026-12-17。工作名稱 LinkLint，推上 GitHub 前可以改名。
+日期：2026-12-17。專案名稱 VaultOrb（原工作名稱 LinkLint；npm 上 linklint 已被別人使用，改名）。
 
 ## 1. 這是什麼
 
@@ -18,7 +18,7 @@
 ## 2. 第一版範圍（MVP）
 
 1. CLI 沿用 LinkLint：`check`、`tags`、`rename`（行為不變）。
-2. `linklint serve --vault <資料夾>`：開本機網頁（只聽 127.0.0.1、只讀不寫）：
+2. `vaultorb serve --vault <資料夾>`：開本機網頁（只聽 127.0.0.1、只讀不寫）：
    - 首頁：VizMind 光球場景。模組＝第一層資料夾，根目錄的筆記歸「其他」；中間顯示筆記庫名稱與篇數；底部統計（筆記、連結、斷鏈、孤島）＋搜尋。
    - 第 2 層：點模組，筆記依連結數排序傘狀展開。
    - 第 3 層：分析欄，出鏈、反鏈、雙向、二度關聯、斷鏈（含行號）。
@@ -38,7 +38,7 @@
 
 - AC1 `npm test` 全部通過，原本 LinkLint 的 41 個測試一個都沒少、沒改斷言。
 - AC2 新增的網頁 API 有測試：模組分組、出鏈／反鏈／二度關聯、斷鏈、搜尋、全文的連結轉換（程式碼裡的 `[[x]]` 不轉）、圖片只能讀筆記庫內的圖片檔、路徑跳脫被拒絕。
-- AC3 `npm run build` 成功產生 `dist/web`；`linklint serve` 開得起來，用 `examples/vault` 實際操作：首頁看得到光球與模組、點模組→點筆記→分析欄→閱讀全文→點內文連結→健檢頁看得到範例裡的斷鏈。
+- AC3 `npm run build` 成功產生 `dist/web`；`vaultorb serve` 開得起來，用 `examples/vault` 實際操作：首頁看得到光球與模組、點模組→點筆記→分析欄→閱讀全文→點內文連結→健檢頁看得到範例裡的斷鏈。
 - AC4 `ata experience` 手機與桌面兩種寬度沒有跑版、字被切掉、按鈕點不到。
 - AC5 repo 內沒有私人內容：沒有原專案的網域、資料夾設定、私人資料、`.env`、驗收紀錄；git 歷史從新的第一個提交開始。
 - AC6 README（中英）說明安裝、CLI、serve、規則；有 LICENSE（MIT）。
@@ -50,7 +50,7 @@
 ## 6. 架構
 
 ```text
-bin/linklint.js     CLI（check / tags / rename / serve）
+bin/vaultorb.js      CLI（check / tags / rename / serve）
 src/parse.js        解析（沿用）
 src/vault.js        掃描、解析連結、斷鏈與孤島（沿用）
 src/rename.js       改名（沿用）

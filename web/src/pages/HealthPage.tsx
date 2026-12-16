@@ -1,4 +1,4 @@
-// 健檢頁：整個筆記庫的斷掉連結（檔案:行號）與孤島筆記，和 `linklint check` 的結果相同
+// 健檢頁：整個筆記庫的斷掉連結（檔案:行號）與孤島筆記，和 `vaultorb check` 的結果相同
 import {Link} from 'wouter';
 import {api, noteHref, useLoad} from '../api.ts';
 import {styleOf} from '../scene/theme.ts';
@@ -13,7 +13,7 @@ export function HealthPage() {
     <div className="health-page">
       <BackButton fallback="/" />
       <h1>健檢</h1>
-      <p className="muted">和 <code>linklint check</code> 相同的結果。程式碼區塊與行內程式碼裡的 <code>[[...]]</code> 不算連結。</p>
+      <p className="muted">和 <code>vaultorb check</code> 相同的結果。程式碼區塊與行內程式碼裡的 <code>[[...]]</code> 不算連結。</p>
       {h.unreadable.length > 0 && (
         <p className="note-warn" role="note">有 {h.unreadable.length} 個資料夾讀不到，裡面的筆記沒有被掃描：{h.unreadable.map(u => u.path).join('、')}</p>
       )}

@@ -141,16 +141,16 @@ test('API：筆記、搜尋、健檢；只接受讀取', async () => {
 });
 
 test('網頁：前端路由回首頁、靜態檔不能跳出建置資料夾、沒建置時提示', async () => {
-  const web = fs.mkdtempSync(path.join(os.tmpdir(), 'linklint-web-'));
+  const web = fs.mkdtempSync(path.join(os.tmpdir(), 'vaultorb-web-'));
   fs.writeFileSync(path.join(web, 'index.html'), '<!doctype html>INDEX');
   fs.mkdirSync(path.join(web, 'assets'));
   fs.writeFileSync(path.join(web, 'assets', 'a.js'), 'console.log(1)');
-  fs.writeFileSync(path.join(path.dirname(web), 'linklint-secret.txt'), 'nope');
+  fs.writeFileSync(path.join(path.dirname(web), 'vaultorb-secret.txt'), 'nope');
   await withServer(sample(), async (base) => {
     assert.equal(await (await fetch(`${base}/note/${encodeURIComponent('v1.2 發布')}`)).text(), '<!doctype html>INDEX');
     const js = await fetch(`${base}/assets/a.js`);
     assert.equal(js.headers.get('content-type'), 'text/javascript; charset=utf-8');
-    const esc = await fetch(`${base}/assets/..%2F..%2Flinklint-secret.txt`);
+    const esc = await fetch(`${base}/assets/..%2F..%2Fvaultorb-secret.txt`);
     assert.ok(!(await esc.text()).includes('nope'));
     assert.equal((await fetch(`${base}/assets/missing.js`)).status, 404);
   }, { webDir: web });

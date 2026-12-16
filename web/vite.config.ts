@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 
-// 開發：npm run dev（網頁 :5175），另開 linklint serve --port 4567 提供 API
+// 開發：npm run dev（網頁 :5175），另開 vaultorb serve --port 4567 提供 API
 export default defineConfig({
   root: here,
   plugins: [react()],

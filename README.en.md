@@ -1,4 +1,4 @@
-# LinkLint
+# VaultOrb
 
 A link checker for Obsidian vaults, with a local web viewer featuring an animated orb visualization. [中文](README.md)
 
@@ -12,21 +12,21 @@ Requires Node.js 20+. Zero runtime dependencies (the web UI ships as prebuilt st
 ## Install
 
 ```bash
-git clone <this repo> && cd linklint
+git clone <this repo> && cd vaultorb
 npm install && npm run build   # build the web UI
-npm link                       # optional: makes `linklint` available; otherwise use node bin/linklint.js
+npm link                       # optional: makes `vaultorb` available; otherwise use node bin/vaultorb.js
 ```
 
-Try it: `linklint serve --vault examples/vault`, then open http://127.0.0.1:4567/.
+Try it: `vaultorb serve --vault examples/vault`, then open http://127.0.0.1:4567/.
 
 ## Commands
 
 ```bash
-linklint check  --vault ~/notes                 # broken links (file:line) and orphans; exit code 1 if any link is broken
-linklint tags   --vault ~/notes                 # notes per frontmatter tag
-linklint rename old-name new-name --vault ~/notes          # preview only: unified diff of every change
-linklint rename old-name new-name --vault ~/notes --write  # apply
-linklint serve  --vault ~/notes --port 4567                # local web viewer
+vaultorb check  --vault ~/notes                 # broken links (file:line) and orphans; exit code 1 if any link is broken
+vaultorb tags   --vault ~/notes                 # notes per frontmatter tag
+vaultorb rename old-name new-name --vault ~/notes          # preview only: unified diff of every change
+vaultorb rename old-name new-name --vault ~/notes --write  # apply
+vaultorb serve  --vault ~/notes --port 4567                # local web viewer
 ```
 
 `check` and `tags` accept `--json`. Without `--vault`, the current directory is used.
@@ -66,7 +66,7 @@ Frontmatter fields `title`, `summary` (or `description`), `created`, `updated` a
 ```bash
 npm test            # parser, rename and web API tests
 npm run typecheck   # type-check the web UI
-linklint serve --vault examples/vault --port 4567 & npm run dev   # UI dev server on http://127.0.0.1:5175 (API proxied to 4567)
+vaultorb serve --vault examples/vault --port 4567 & npm run dev   # UI dev server on http://127.0.0.1:5175 (API proxied to 4567)
 ```
 
 ## License

@@ -3,7 +3,7 @@
 import {useCallback, useState} from 'react';
 
 export type Theme = 'light' | 'dark';
-const KEY = 'linklint:theme';
+const KEY = 'vaultorb:theme';
 
 export function currentTheme(): Theme {
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';

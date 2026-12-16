@@ -1,4 +1,4 @@
-# LinkLint
+# VaultOrb
 
 Obsidian 筆記庫的連結健檢工具，附光球可視化的本機網頁。[English](README.en.md)
 
@@ -12,21 +12,21 @@ Obsidian 筆記庫的連結健檢工具，附光球可視化的本機網頁。[E
 ## 安裝
 
 ```bash
-git clone <這個 repo> && cd linklint
+git clone <這個 repo> && cd vaultorb
 npm install && npm run build   # 建置網頁
-npm link                       # 之後可以直接打 linklint；不想裝就用 node bin/linklint.js
+npm link                       # 之後可以直接打 vaultorb；不想裝就用 node bin/vaultorb.js
 ```
 
-想先看看效果：`linklint serve --vault examples/vault`，然後開 http://127.0.0.1:4567/ 。
+想先看看效果：`vaultorb serve --vault examples/vault`，然後開 http://127.0.0.1:4567/ 。
 
 ## 指令
 
 ```bash
-linklint check  --vault D:/筆記          # 斷掉的連結（檔案:行號）與孤島筆記；有斷連結時結束碼 1
-linklint tags   --vault D:/筆記          # 每個 tag 有哪些筆記
-linklint rename 舊名 新名 --vault D:/筆記           # 只預覽：列出每個檔案每一行的改前/改後
-linklint rename 舊名 新名 --vault D:/筆記 --write   # 確定後才寫入
-linklint serve  --vault D:/筆記 --port 4567          # 本機網頁
+vaultorb check  --vault D:/筆記          # 斷掉的連結（檔案:行號）與孤島筆記；有斷連結時結束碼 1
+vaultorb tags   --vault D:/筆記          # 每個 tag 有哪些筆記
+vaultorb rename 舊名 新名 --vault D:/筆記           # 只預覽：列出每個檔案每一行的改前/改後
+vaultorb rename 舊名 新名 --vault D:/筆記 --write   # 確定後才寫入
+vaultorb serve  --vault D:/筆記 --port 4567          # 本機網頁
 ```
 
 `check`、`tags` 可加 `--json`。`--vault` 沒給時用目前的資料夾。
@@ -75,7 +75,7 @@ Esc 逐層返回；系統開啟「減少動態效果」時不播影片、改顯�
 ```bash
 npm test            # 解析、改名、網頁 API 的測試
 npm run typecheck   # 網頁的型別檢查
-linklint serve --vault examples/vault --port 4567 & npm run dev   # 網頁開發（http://127.0.0.1:5175，API 轉到 4567）
+vaultorb serve --vault examples/vault --port 4567 & npm run dev   # 網頁開發（http://127.0.0.1:5175，API 轉到 4567）
 ```
 
 結構：`src/`（解析、掃描、改名、網頁 API，零相依）、`bin/`（CLI）、`web/`（網頁原始碼，React＋Vite）、`examples/vault/`（虛構範例）。

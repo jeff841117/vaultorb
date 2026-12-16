@@ -1,10 +1,10 @@
 {
-  "name": "linklint",
+  "name": "vaultorb",
   "version": "0.1.0",
   "description": "Obsidian 筆記庫的連結健檢、安全改名與光球可視化（CLI＋本機網頁）",
   "type": "module",
   "bin": {
-    "linklint": "bin/linklint.js"
+    "vaultorb": "bin/vaultorb.js"
   },
   "files": [
     "bin",

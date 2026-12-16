@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 export function makeVault(files) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'linklint-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vaultorb-'));
   for (const [rel, content] of Object.entries(files)) {
     const abs = path.join(root, rel);
     fs.mkdirSync(path.dirname(abs), { recursive: true });

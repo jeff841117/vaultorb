@@ -174,7 +174,7 @@ export function applyPlan(plan, io = {}) {
   const failed = [];
   const items = plan.files.map((f) => {
     const abs = path.join(plan.root, f.path);
-    return { f, abs, tmp: `${abs}.linklint-${process.pid}.tmp` };
+    return { f, abs, tmp: `${abs}.vaultorb-${process.pid}.tmp` };
   });
 
   // 1. 檢查

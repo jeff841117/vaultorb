@@ -8,7 +8,7 @@ import { loadVault } from '../src/vault.js';
 import { planRename, applyPlan, formatDiff } from '../src/rename.js';
 import { makeVault } from './helpers.js';
 
-const CLI = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'linklint.js');
+const CLI = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'vaultorb.js');
 const read = (root, rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 
 function snapshot(root) {
@@ -160,7 +160,7 @@ test('check 指令：有斷掉的連結時結束碼為 1', () => {
   assert.deepEqual(out.orphans.sort(), ['a.md', 'b.md']);
 });
 
-const tmpFiles = (root) => fs.readdirSync(root, { recursive: true }).filter((f) => String(f).includes('.linklint-'));
+const tmpFiles = (root) => fs.readdirSync(root, { recursive: true }).filter((f) => String(f).includes('.vaultorb-'));
 
 test('改名保留 ^區塊參照', () => {
   const root = makeVault({ '新.md': '', 'a.md': '[[舊^abc123]] [[舊#^def|x]]' });
