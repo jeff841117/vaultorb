@@ -39,13 +39,11 @@ interface Props {
   notes: NoteSummary[];
   moduleId: string | null;
   noteId: string | null;
-  /** 開場動畫結束後才開始光球誕生與節點出現 */
-  active: boolean;
 }
 
 interface Cur extends Box { reveal: number }
 
-export function Scene({meta, notes, moduleId, noteId, active}: Props) {
+export function Scene({meta, notes, moduleId, noteId}: Props) {
   const [, navigate] = useLocation();
   const stage = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({w: 0, h: 0});
@@ -100,7 +98,6 @@ export function Scene({meta, notes, moduleId, noteId, active}: Props) {
   // ── 影片 ──
   const reveal = useRef<{start: number; step: number; delay: number} | null>(null);
   useEffect(() => {
-    if (!active) return;
     const playBirth = !still && !birthPlayed;
     // 每個模組節點各自一個播放實例：起始時間錯開、速度略有差異（同一檔案瀏覽器只下載一次）
     const NODE_LOOP_SEC = 5.58;
@@ -153,7 +150,7 @@ export function Scene({meta, notes, moduleId, noteId, active}: Props) {
       loop.destroy();
       birth?.destroy();
     };
-  }, [active, still, ids]);
+  }, [still, ids]);
 
   // ── 動畫迴圈 ──
   useEffect(() => {

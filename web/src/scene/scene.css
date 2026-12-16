@@ -1,4 +1,4 @@
-/* 場景：光球、節點、連線、筆記展開、分析欄、開場動畫 */
+/* 場景：光球、節點、連線、筆記展開、分析欄 */
 
 /* 負責播放的 <video> 必須「在畫面內且有實際大小」：Chrome 會把看不見的無聲影片當成背景媒體自動暫停
    （"video-only background media was paused to save power"）。所以鋪滿視窗、透明、放在最底層。 */
@@ -249,17 +249,6 @@ a.chip.tag:hover { text-decoration: none; color: color-mix(in srgb, var(--accent
 /* 第 2、3 層：中央被筆記清單占用，面板縮成只有搜尋框，移到左下角 */
 .dock.side { left: 16px; right: auto; margin: 0; bottom: 16px; width: 300px; padding: 6px; border-radius: 999px; }
 @keyframes fade-in { from { opacity: 0; } }
-
-/* 開場動畫 */
-.intro { position: fixed; inset: 0; z-index: 100; background: #05070a; transition: opacity .7s; }
-.intro.leaving { opacity: 0; pointer-events: none; }
-.intro-video { width: 100%; height: 100%; display: block; }
-.intro-skip {
-  position: absolute; right: 24px; bottom: 24px; padding: 8px 18px; border-radius: 999px;
-  background: rgba(10, 14, 20, .55); border: 1px solid rgba(160, 200, 255, .25); color: #cfe0f5;
-  font: inherit; font-size: 14px; letter-spacing: .08em; cursor: pointer; backdrop-filter: blur(6px);
-}
-.intro-skip:hover { background: rgba(40, 60, 90, .6); }
 
 /* 手機 */
 .is-mobile .orb-title { font-size: 22px; }

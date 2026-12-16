@@ -1,9 +1,8 @@
 // 路由：/ 首頁場景、/m/<模組> 模組、/m/<模組>/<筆記> 筆記分析、/note/<筆記> 全文、/tag/<標籤>、/list 清單、/health 健檢。
 // 筆記 id 是含資料夾的路徑（例如「讀書/原子習慣」），網址裡一律編碼，由 pathSegments() 從原始網址解出。
-import {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
+import {useEffect, useLayoutEffect, useRef} from 'react';
 import {Link, useLocation} from 'wouter';
 import {api, pathSegments, useLoad} from './api.ts';
-import {Intro, shouldPlayIntro} from './scene/Intro.tsx';
 import {Scene} from './scene/Scene.tsx';
 import {HealthPage} from './pages/HealthPage.tsx';
 import {ListPage} from './pages/ListPage.tsx';
@@ -32,8 +31,6 @@ export function App() {
   }, []);
 
   const inScene = seg.length === 0 || (seg[0] === 'm' && seg.length >= 2);
-  const [intro, setIntro] = useState(() => inScene && shouldPlayIntro());
-  const endIntro = useCallback(() => setIntro(false), []);
 
   return (
     <div className={`shell${inScene ? ' scene-mode' : ''}`}>
@@ -45,9 +42,8 @@ export function App() {
         <ThemeToggle />
       </header>
       {inScene
-        ? <SceneRoute moduleId={seg[1] ?? null} noteId={seg[2] ?? null} active={!intro} />
+        ? <SceneRoute moduleId={seg[1] ?? null} noteId={seg[2] ?? null} />
         : <main><Page seg={seg} /></main>}
-      {intro && <Intro onDone={endIntro} />}
     </div>
   );
 }
@@ -60,13 +56,13 @@ function Page({seg}: {seg: string[]}) {
   return <Empty text="找不到這個頁面。" />;
 }
 
-function SceneRoute({moduleId, noteId, active}: {moduleId: string | null; noteId: string | null; active: boolean}) {
+function SceneRoute({moduleId, noteId}: {moduleId: string | null; noteId: string | null}) {
   const state = useLoad(s => Promise.all([api.meta(s), api.notes(s)]), []);
   if (state.status === 'loading') return <div className="stage" />;
   if (state.status === 'error') return <main><Empty text="無法載入筆記庫：請確認 linklint serve 還在執行。" /></main>;
   const [meta, notes] = state.data;
   if (!meta.notes) return <main><Empty text="這個資料夾裡沒有 .md 筆記。請用 --vault 指定 Obsidian 筆記庫的資料夾。" /></main>;
-  return <Scene meta={meta} notes={notes} moduleId={moduleId} noteId={noteId} active={active} />;
+  return <Scene meta={meta} notes={notes} moduleId={moduleId} noteId={noteId} />;
 }
 
 function ThemeToggle() {

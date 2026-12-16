@@ -35,7 +35,7 @@ linklint serve  --vault ~/notes --port 4567                # local web viewer
 
 | Path | View |
 |---|---|
-| `/` | Intro animation (once per session, skippable) → orb with module nodes. A module is a top-level folder; root-level notes go to "其他" (Other). Up to 12 modules |
+| `/` | Orb with module nodes (the orb birth animation plays once per session). A module is a top-level folder; root-level notes go to "其他" (Other). Up to 12 modules |
 | `/m/<module>` | Notes fanned out, sorted by link count |
 | `/m/<module>/<note>` | Analysis panel: outlinks, backlinks, mutual, second-degree, broken links with line numbers |
 | `/note/<note>` | Full text: clickable `[[links]]`, broken links in red, `![[images]]` rendered |
